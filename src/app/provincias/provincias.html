@@ -1,0 +1,60 @@
+<div class="container">
+  
+  <div class="header">
+    <h1><i class="fa-solid fa-map-location"></i> Selector de Regiones</h1>
+  </div>
+
+  <div class="selectors-wrapper">
+    
+    <div class="form-group">
+      <label>
+        <span class="label-icon"><i class="fa-solid fa-building"></i></span> 
+        Comunidad Autónoma
+      </label>
+      <select class="selector" 
+              [(ngModel)]="selCCAA" 
+              (change)="cambioCCAA()">
+        <option [ngValue]="null" disabled selected>Selecciona una opción...</option>
+        <option *ngFor="let item of datosCompletos()" [ngValue]="item">
+          {{ item.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group" [class.disabled]="listaProvincias().length === 0">
+      <label>
+        <span class="label-icon"><i class="fa-solid fa-map-pin"></i></span> 
+        Provincia
+      </label>
+      <select class="selector" 
+              [(ngModel)]="selProvincia" 
+              (change)="cambioProvincia()"
+              [disabled]="listaProvincias().length === 0">
+        <option [ngValue]="null" disabled selected>
+          {{ listaProvincias().length === 0 ? '' : 'Selecciona una opción...' }}
+        </option>
+         <option *ngFor="let item of listaProvincias()" [ngValue]="item">
+          {{ item.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group" [class.disabled]="listaPoblaciones().length === 0">
+      <label>
+        <span class="label-icon"><i class="fa-solid fa-people-group"></i></span> 
+        Población
+      </label>
+      <select class="selector" 
+              [(ngModel)]="selPoblacion"
+              [disabled]="listaPoblaciones().length === 0">
+        <option [ngValue]="null" disabled selected>
+          {{ listaPoblaciones().length === 0 ? '' : 'Selecciona una opción...' }}
+        </option>
+         <option *ngFor="let item of listaPoblaciones()" [ngValue]="item">
+          {{ item.label }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+</div>
